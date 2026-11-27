@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratório prático de hospedagem de site estático com Amazon S3 e CloudFront.">
+  <title>Lab Extra 02 - Amazon S3 e CloudFront</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">AWS LABS</a>
+      <span class="lab-number">LAB EXTRA 02</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">COMPUTAÇÃO EM NUVEM · AWS</span>
+        <h1>Hospedagem de site estático com Amazon S3 e CloudFront</h1>
+        <p>
+          Armazenamento de arquivos em um bucket S3 e distribuição
+          de conteúdo pela web utilizando o Amazon CloudFront.
+        </p>
+        <div class="tags">
+          <span>Amazon S3</span>
+          <span>Amazon CloudFront</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Objetivo do laboratório</h2>
+        <p>
+          Criar uma estrutura simples de hospedagem de site estático,
+          utilizando o Amazon S3 para armazenar os arquivos e o
+          CloudFront para disponibilizar o conteúdo por meio de uma
+          distribuição acessível pelo navegador.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Arquitetura implementada</h2>
+        <div class="architecture">
+          <div class="architecture-card">
+            <div class="service-icon">S3</div>
+            <h3>Amazon S3</h3>
+            <p>Armazenamento dos arquivos HTML, CSS e imagem do site.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="architecture-card">
+            <div class="service-icon">CF</div>
+            <h3>Amazon CloudFront</h3>
+            <p>Distribuição do conteúdo por meio de um domínio público.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="architecture-card">
+            <div class="service-icon">WEB</div>
+            <h3>Navegador</h3>
+            <p>Acesso ao site pelo domínio da distribuição.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Etapas realizadas</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Criação do bucket S3</h3>
+              <p>Criação do bucket para armazenar os arquivos do site.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Upload dos arquivos</h3>
+              <p>Envio dos arquivos HTML, CSS e da imagem para o bucket.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Distribuição CloudFront</h3>
+              <p>Criação de uma distribuição utilizando o bucket S3 como origem.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">04</span>
+            <div>
+              <h3>Configuração da página inicial</h3>
+              <p>Definição de index.html como Default root object.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">05</span>
+            <div>
+              <h3>Teste de acesso</h3>
+              <p>Validação da abertura do site diretamente pelo domínio CloudFront.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section highlight-section">
+      <div class="container">
+        <h2>Resolução do erro AccessDenied</h2>
+        <p>
+          Inicialmente, o acesso ao domínio principal da distribuição
+          retornava uma mensagem AccessDenied. O site funcionava quando
+          o endereço terminava em <code>/index.html</code>.
+        </p>
+        <p>
+          Para corrigir o comportamento, foi configurado
+          <strong>index.html</strong> no campo <strong>Default root object</strong>
+          das configurações gerais do CloudFront.
+        </p>
+        <div class="config-list">
+          <div>
+            <span>Origin path</span>
+            <strong>Vazio</strong>
+          </div>
+          <div>
+            <span>Default root object</span>
+            <strong>index.html</strong>
+          </div>
+          <div>
+            <span>Resultado</span>
+            <strong class="success">Site acessível pelo domínio principal</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Resultado</h2>
+        <p>
+          Site estático disponibilizado por meio de uma distribuição
+          Amazon CloudFront, com acesso direto pelo domínio, sem
+          necessidade de acrescentar o nome do arquivo à URL.
+        </p>
+      </div>
+    </section>
+
+    <section class="section flashcards-section">
+      <div class="container">
+        <h2 class="flashcards-title">Flashcards para revisão</h2>
+        <p class="section-intro">Teste seus conhecimentos sobre os serviços e configurações utilizados.</p>
+
+        <div class="flashcard">
+          <span class="card-counter" id="card-counter">1 / 8</span>
+          <h3 id="card-question">Qual é a função do Amazon S3 neste laboratório?</h3>
+          <p id="card-answer" class="card-answer hidden">
+            Armazenar os arquivos do site, como HTML, CSS e imagens.
+          </p>
+          <button id="answer-button" class="btn btn-secondary">Mostrar resposta</button>
+        </div>
+
+        <div class="card-navigation">
+          <button id="prev-button" class="btn btn-outline" disabled>Anterior</button>
+          <button id="next-button" class="btn btn-primary">Próximo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Laboratório complementar - Formação AWS re/Start</p>
+      <p>Escola da Nuvem · Documentação prática de estudos</p>
+      <a href="https://github.com/brunogacarvalho/lab-extra-02-s3-cloudfront" target="_blank" rel="noopener noreferrer">Repositório no GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const flashcards = [
+      {
+        question: "Qual é a função do Amazon S3 neste laboratório?",
+        answer: "Armazenar os arquivos do site, como HTML, CSS e imagens."
+      },
+      {
+        question: "Qual é a função do Amazon CloudFront?",
+        answer: "Distribuir conteúdo pela web por meio de uma rede de entrega de conteúdo (CDN)."
+      },
+      {
+        question: "O que representa a origem (Origin) de uma distribuição CloudFront?",
+        answer: "É a fonte de onde o CloudFront obtém o conteúdo que será distribuído. Neste laboratório, o bucket S3."
+      },
+      {
+        question: "Para que serve o campo Origin path?",
+        answer: "Define um caminho adicional dentro da origem, usado quando os arquivos estão armazenados em uma subpasta específica."
+      },
+      {
+        question: "O que é o Default root object?",
+        answer: "É o arquivo que o CloudFront entrega quando alguém acessa o domínio principal da distribuição, sem especificar um arquivo."
+      },
+      {
+        question: "Qual arquivo foi definido como Default root object?",
+        answer: "index.html, utilizado como página inicial do site."
+      },
+      {
+        question: "Por que ocorreu o erro AccessDenied ao acessar o domínio principal?",
+        answer: "Porque não havia um objeto raiz padrão configurado para atender à solicitação da raiz da distribuição."
+      },
+      {
+        question: "Como o erro AccessDenied foi resolvido?",
+        answer: "Configurando index.html no campo Default root object nas configurações gerais do CloudFront."
+      }
+    ];
+
+    let currentCard = 0;
+
+    const question = document.getElementById("card-question");
+    const answer = document.getElementById("card-answer");
+    const counter = document.getElementById("card-counter");
+    const answerButton = document.getElementById("answer-button");
+    const prevButton = document.getElementById("prev-button");
+    const nextButton = document.getElementById("next-button");
+
+    function showCard() {
+      question.textContent = flashcards[currentCard].question;
+      answer.textContent = flashcards[currentCard].answer;
+      counter.textContent = `${currentCard + 1} / ${flashcards.length}`;
+      answer.classList.add("hidden");
+      answerButton.textContent = "Mostrar resposta";
+      prevButton.disabled = currentCard === 0;
+      nextButton.disabled = currentCard === flashcards.length - 1;
+    }
+
+    answerButton.addEventListener("click", () => {
+      answer.classList.toggle("hidden");
+      answerButton.textContent = answer.classList.contains("hidden")
+        ? "Mostrar resposta"
+        : "Ocultar resposta";
+    });
+
+    prevButton.addEventListener("click", () => {
+      if (currentCard > 0) {
+        currentCard--;
+        showCard();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentCard < flashcards.length - 1) {
+        currentCard++;
+        showCard();
+      }
+    });
+
+    showCard();
+  </script>
+
+</body>
+</html>
