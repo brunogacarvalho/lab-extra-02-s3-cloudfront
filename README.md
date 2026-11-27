@@ -46,6 +46,7 @@ O campo **Origin path** permaneceu vazio, pois os arquivos estavam armazenados n
 - Amazon CloudFront
 
 ## Página do projeto
+Ao final da página, também adicionei 8 flashcards interativos para ajudar na revisão dos principais conceitos de Amazon S3 e CloudFront aplicados na prática.
 
 [Visualizar página do laboratório](https://brunogacarvalho.github.io/lab-extra-02-s3-cloudfront/)
 
